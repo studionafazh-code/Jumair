@@ -1,0 +1,1531 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>جُمير — برجر على الحطب | JUMAIR Wood-Fired Burger</title>
+
+  <!-- Google Fonts: Readex Pro, IBM Plex Sans Arabic, Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: "#F6F1E3",
+            graph: "#EDE5D0",
+            espresso: "#15221A",
+            sage: "#4A5D50",
+            emerald: "#264635",
+            emeraldHover: "#1B3326",
+            ember: "#D46A1E",
+            gold: "#E2A03F",
+          },
+          fontFamily: {
+            display: ['"Readex Pro"', "sans-serif"],
+            arabic: ['"IBM Plex Sans Arabic"', "sans-serif"],
+            latin: ['"Space Grotesk"', "sans-serif"],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- React 18 UMD + Babel Standalone for single-file execution -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <style>
+    :root {
+      --bg-cream: #F6F1E3;
+      --bg-graph: #EDE5D0;
+      --ink-espresso: #15221A;
+      --ink-sage: #4A5D50;
+      --brand-emerald: #264635;
+      --brand-emerald-hover: #1B3326;
+      --accent-ember: #D46A1E;
+      --accent-gold: #E2A03F;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-cream);
+      color: var(--ink-espresso);
+      font-family: "IBM Plex Sans Arabic", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-cream);
+      color: var(--ink-espresso);
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: "Readex Pro", sans-serif;
+    }
+
+    .font-arabic {
+      font-family: "IBM Plex Sans Arabic", sans-serif;
+    }
+
+    .font-latin {
+      font-family: "Space Grotesk", sans-serif;
+    }
+
+    /* 24px x 24px Architectural Graph Paper Surface */
+    .graph-paper-surface {
+      background-color: var(--bg-graph);
+      background-image:
+        linear-gradient(to right, rgba(38, 70, 53, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(38, 70, 53, 0.06) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    .cream-graph-surface {
+      background-color: var(--bg-cream);
+      background-image:
+        linear-gradient(to right, rgba(38, 70, 53, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(38, 70, 53, 0.06) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    /* Signature Jumair Checkerboard Patterns */
+    .jumair-checkerboard {
+      background-color: #F6F1E3;
+      background-image:
+        linear-gradient(45deg, #264635 25%, transparent 25%),
+        linear-gradient(-45deg, #264635 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #264635 75%),
+        linear-gradient(-45deg, transparent 75%, #264635 75%);
+      background-size: 28px 28px;
+      background-position: 0 0, 0 14px, 14px -14px, -14px 0;
+      will-change: background-position;
+    }
+
+    .jumair-checkerboard-mini {
+      background-color: #F6F1E3;
+      background-image:
+        linear-gradient(45deg, #264635 25%, transparent 25%),
+        linear-gradient(-45deg, #264635 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #264635 75%),
+        linear-gradient(-45deg, transparent 75%, #264635 75%);
+      background-size: 12px 12px;
+      background-position: 0 0, 0 6px, 6px -6px, -6px 0;
+      will-change: background-position;
+    }
+
+    /* Elliptical Orbit Dot Animation */
+    @keyframes orbitSpin {
+      0% {
+        transform: rotate(0deg);
+      }
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    .orbit-dot-track {
+      animation: orbitSpin 9s linear infinite;
+      transform-origin: center;
+    }
+
+    /* Live Open Status Pulse */
+    @keyframes livePulse {
+      0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+      50% {
+        opacity: 0.45;
+        transform: scale(0.85);
+      }
+    }
+
+    .status-pulse {
+      animation: livePulse 2s ease-in-out infinite;
+    }
+
+    /* Bi-Directional Editorial Glide Reveal */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(26px);
+      transition:
+        opacity 650ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: var(--reveal-delay, 0ms);
+      will-change: opacity, transform;
+    }
+
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect, useRef } = React;
+
+    // Lightweight inline SVG icons
+    function Icon({ name, className = "w-4 h-4" }) {
+      const props = {
+        className,
+        viewBox: "0 0 24 24",
+        fill: "none",
+        stroke: "currentColor",
+        strokeWidth: "2",
+        strokeLinecap: "round",
+        strokeLinejoin: "round",
+        "aria-hidden": "true",
+      };
+
+      switch (name) {
+        case "bag":
+          return (
+            <svg {...props}>
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+              <path d="M3 6h18" />
+              <path d="M16 10a4 4 0 0 1-8 0" />
+            </svg>
+          );
+        case "plus":
+          return (
+            <svg {...props}>
+              <path d="M5 12h14" />
+              <path d="M12 5v14" />
+            </svg>
+          );
+        case "minus":
+          return (
+            <svg {...props}>
+              <path d="M5 12h14" />
+            </svg>
+          );
+        case "x":
+          return (
+            <svg {...props}>
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          );
+        case "trash":
+          return (
+            <svg {...props}>
+              <path d="M3 6h18" />
+              <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+              <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+              <line x1="10" x2="10" y1="11" y2="17" />
+              <line x1="14" x2="14" y1="11" y2="17" />
+            </svg>
+          );
+        case "pin":
+          return (
+            <svg {...props}>
+              <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+          );
+        case "external":
+          return (
+            <svg {...props}>
+              <path d="M15 3h6v6" />
+              <path d="M10 14 21 3" />
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+            </svg>
+          );
+        case "check":
+          return (
+            <svg {...props}>
+              <path d="M20 6 9 17l-5-5" />
+            </svg>
+          );
+        case "message":
+          return (
+            <svg {...props}>
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+            </svg>
+          );
+        default:
+          return null;
+      }
+    }
+
+    /**
+     * Continuous Bi-Directional Scroll Reveal Hook
+     * Toggles visibility on both scroll down and scroll up (no unobserve).
+     */
+    function useBidirectionalReveal(delayMs = 0) {
+      const ref = useRef(null);
+      const [isVisible, setIsVisible] = useState(false);
+
+      useEffect(() => {
+        const element = ref.current;
+        if (!element || typeof IntersectionObserver === "undefined") {
+          setIsVisible(true);
+          return;
+        }
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              setIsVisible(entry.isIntersecting);
+            });
+          },
+          {
+            threshold: 0.12,
+            rootMargin: "0px 0px -35px 0px",
+          }
+        );
+
+        observer.observe(element);
+        return () => observer.disconnect();
+      }, []);
+
+      return {
+        ref,
+        isVisible,
+        className: `reveal-item ${isVisible ? "is-visible" : ""}`,
+        style: { "--reveal-delay": `${delayMs}ms` },
+      };
+    }
+
+    /**
+     * Passive Scroll + requestAnimationFrame Hook for Checkerboard Ticker & Progress Bar
+     */
+    function useScrollMetrics() {
+      const [scrollY, setScrollY] = useState(0);
+      const [progress, setProgress] = useState(0);
+
+      useEffect(() => {
+        let rafId = null;
+
+        const updateMetrics = () => {
+          const currentY = window.scrollY || window.pageYOffset || 0;
+          const docHeight =
+            document.documentElement.scrollHeight - window.innerHeight;
+          const pct =
+            docHeight > 0
+              ? Math.min(100, Math.max(0, (currentY / docHeight) * 100))
+              : 0;
+          setScrollY(currentY);
+          setProgress(pct);
+          rafId = null;
+        };
+
+        const onScroll = () => {
+          if (rafId === null) {
+            rafId = window.requestAnimationFrame(updateMetrics);
+          }
+        };
+
+        updateMetrics();
+        window.addEventListener("scroll", onScroll, { passive: true });
+        window.addEventListener("resize", onScroll, { passive: true });
+
+        return () => {
+          window.removeEventListener("scroll", onScroll);
+          window.removeEventListener("resize", onScroll);
+          if (rafId !== null) {
+            window.cancelAnimationFrame(rafId);
+          }
+        };
+      }, []);
+
+      return { scrollY, progress };
+    }
+
+    // Verified Menu Data
+    const BURGER_ITEMS = [
+      {
+        id: "grilled-beef",
+        nameAr: "برجر لحم مشوي",
+        nameEn: "Grilled Beef Burger",
+        descAr: "شريحة لحم مشوية على الحطب الطبيعي بنكهة مدخنة متوازنة.",
+        variants: {
+          single: { labelAr: "سنجل", labelEn: "SINGLE", price: 18, calories: 550 },
+          double: { labelAr: "دبل", labelEn: "DOUBLE", price: 22, calories: 830 },
+        },
+        allowsBaconAddon: true,
+      },
+      {
+        id: "grilled-chicken",
+        nameAr: "برجر دجاج مشوي",
+        nameEn: "Grilled Chicken Burger",
+        descAr: "قطعة دجاج مشوية على الحطب بطراوة ونكهة شواء واضحة.",
+        variants: {
+          single: { labelAr: "سنجل", labelEn: "SINGLE", price: 16, calories: 360 },
+          double: { labelAr: "دبل", labelEn: "DOUBLE", price: 19, calories: 530 },
+        },
+        allowsBaconAddon: true,
+      },
+      {
+        id: "truffle-beef",
+        nameAr: "ترافل بيف برجر",
+        nameEn: "Truffle Beef Burger",
+        descAr: "برجر لحم مشوي على الحطب بلمسة الترافل الغنية.",
+        variants: {
+          single: { labelAr: "سنجل", labelEn: "SINGLE", price: 20, calories: 350 },
+          double: { labelAr: "دبل", labelEn: "DOUBLE", price: 25, calories: 550 },
+        },
+        allowsBaconAddon: true,
+      },
+      {
+        id: "bacon-beef",
+        nameAr: "بيكن بيف برجر",
+        nameEn: "Bacon Beef Burger",
+        descAr: "برجر لحم مشوي على الحطب مع البيكن كجزء أساسي من الوصفة.",
+        variants: {
+          single: { labelAr: "سنجل", labelEn: "SINGLE", price: 21, calories: 350 },
+          double: { labelAr: "دبل", labelEn: "DOUBLE", price: 27, calories: 550 },
+        },
+        allowsBaconAddon: false,
+      },
+    ];
+
+    const SIDES_ITEMS = [
+      {
+        id: "jumair-fries",
+        nameAr: "جمير فرايز",
+        nameEn: "Jumair Fries",
+        price: 14,
+        calories: 347,
+      },
+      {
+        id: "fries",
+        nameAr: "فرايز",
+        nameEn: "Fries",
+        price: 4,
+        calories: 300,
+      },
+      {
+        id: "onion-rings",
+        nameAr: "حلقات بصل",
+        nameEn: "Onion Rings",
+        price: 10,
+        calories: 411,
+      },
+      {
+        id: "mozzarella-sticks",
+        nameAr: "أصابع الموزريلا",
+        nameEn: "Mozzarella Sticks",
+        price: 12,
+        calories: 329,
+      },
+    ];
+
+    const SAUCE_FLAVORS = ["باربيكيو صوص", "جمير صوص", "ترفل صوص"];
+
+    const DRINKS_AND_SAUCES = [
+      {
+        id: "cola",
+        nameAr: "كولا",
+        nameEn: "Coca Cola",
+        price: 4,
+        calories: null,
+        isSauce: false,
+      },
+      {
+        id: "water",
+        nameAr: "ماء",
+        nameEn: "Water",
+        price: 1,
+        calories: null,
+        isSauce: false,
+      },
+      {
+        id: "sauces",
+        nameAr: "صوصات",
+        nameEn: "Sauces",
+        price: 3,
+        calories: null,
+        isSauce: true,
+      },
+    ];
+
+    const DELIVERY_PLATFORMS = [
+      {
+        id: "ninja",
+        nameAr: "نينجا",
+        nameEn: "Ninja",
+        subtitle: "اطلب مباشرة من فرع المدينة ↗",
+        href: "https://ananinja.com/sa/ar/restaurants/jamir-31254/jumeir-burger-1090658",
+      },
+      {
+        id: "hungerstation",
+        nameAr: "هنقرستيشن",
+        nameEn: "HungerStation",
+        subtitle: 'ابحث عن "جمير" في المدينة ↗',
+        href: "https://hungerstation.com/sa-ar",
+      },
+      {
+        id: "jahez",
+        nameAr: "جاهز",
+        nameEn: "Jahez",
+        subtitle: "اطلب عبر تطبيق جاهز ↗",
+        href: "https://www.jahez.net/",
+      },
+      {
+        id: "keeta",
+        nameAr: "كيتا",
+        nameEn: "Keeta",
+        subtitle: "اطلب عبر تطبيق كيتا ↗",
+        href: "https://www.keeta-global.com/SA/ar",
+      },
+    ];
+
+    const BRANCHES = [
+      {
+        id: "al-aziziyah",
+        nameAr: "فرع العزيزية",
+        nameEn: "AL AZIZIYAH BRANCH",
+        cityAr: "المدينة المنورة",
+        hoursAr: "مفتوح ٢٤ ساعة طوال أيام الأسبوع",
+        url: "https://www.google.com/maps/search/?api=1&query=جمير+برجر+على+الحطب+العزيزية+المدينة+المنورة",
+      },
+      {
+        id: "baqdu",
+        nameAr: "فرع باقدو",
+        nameEn: "BAQDU BRANCH",
+        cityAr: "المدينة المنورة",
+        hoursAr: "مفتوح ٢٤ ساعة طوال أيام الأسبوع",
+        url: "https://www.google.com/maps/search/?api=1&query=جمير+برجر+على+الحطب+باقدو+المدينة+المنورة",
+      },
+    ];
+
+    function EllipticalOrbitBadge({ labelAr, labelEn }) {
+      return (
+        <div className="relative inline-flex items-center justify-center px-8 py-4 select-none">
+          <svg
+            viewBox="0 0 260 92"
+            className="w-[230px] sm:w-[260px] h-[82px] sm:h-[92px] overflow-visible"
+            aria-hidden="true"
+          >
+            <g transform="translate(130, 46) rotate(-7)">
+              <ellipse
+                cx="0"
+                cy="0"
+                rx="116"
+                ry="34"
+                fill="none"
+                stroke="#264635"
+                strokeWidth="1.35"
+                strokeOpacity="0.85"
+              />
+              <g className="orbit-dot-track">
+                <circle
+                  cx="116"
+                  cy="0"
+                  r="4.5"
+                  fill="#E2A03F"
+                  stroke="#264635"
+                  strokeWidth="1.2"
+                />
+              </g>
+            </g>
+          </svg>
+          <div className="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
+            <span className="font-display font-bold text-sm sm:text-base text-[#264635] leading-tight">
+              {labelAr}
+            </span>
+            <span className="font-latin text-[10px] sm:text-[11px] font-bold tracking-[0.18em] text-[#4A5D50] uppercase mt-0.5">
+              {labelEn}
+            </span>
+          </div>
+        </div>
+      );
+    }
+
+    function CheckerboardDivider({ scrollY = 0, speed = 0.18, className = "" }) {
+      const offset = Math.round(scrollY * speed);
+      return (
+        <div
+          className={`w-full h-7 jumair-checkerboard border-y border-[#264635]/20 ${className}`}
+          style={{
+            backgroundPosition: `${offset}px 0px, ${offset}px 14px, ${
+              offset + 14
+            }px -14px, ${offset - 14}px 0px`,
+          }}
+          aria-hidden="true"
+        />
+      );
+    }
+
+    function BurgerCustomizerRow({ item, index, onAddToBag }) {
+      const [size, setSize] = useState("single");
+      const [withBacon, setWithBacon] = useState(false);
+      const [justAdded, setJustAdded] = useState(false);
+      const reveal = useBidirectionalReveal(index * 60);
+
+      const activeVariant = item.variants[size];
+      const baconPrice = item.allowsBaconAddon && withBacon ? 5 : 0;
+      const totalPrice = activeVariant.price + baconPrice;
+      const totalCalories = activeVariant.calories;
+
+      const handleAdd = () => {
+        const titleSuffix = item.allowsBaconAddon && withBacon ? " + بيكن" : "";
+        onAddToBag({
+          key: `${item.id}-${size}-${
+            item.allowsBaconAddon && withBacon ? "bacon" : "plain"
+          }`,
+          nameAr: `${item.nameAr} (${activeVariant.labelAr})${titleSuffix}`,
+          nameEn: `${item.nameEn} · ${activeVariant.labelEn}${
+            item.allowsBaconAddon && withBacon ? " + Bacon" : ""
+          }`,
+          unitPrice: totalPrice,
+          calories: totalCalories,
+        });
+        setJustAdded(true);
+        window.setTimeout(() => setJustAdded(false), 900);
+      };
+
+      return (
+        <article
+          ref={reveal.ref}
+          style={reveal.style}
+          className={`${reveal.className} bg-[#F6F1E3] border border-[#264635]/25 p-5 sm:p-6 transition-colors hover:border-[#264635]`}
+        >
+          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+            <div className="space-y-1.5 max-w-xl">
+              <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <h4 className="font-display font-bold text-xl sm:text-2xl text-[#15221A]">
+                  {item.nameAr}
+                </h4>
+                <span className="font-latin text-xs font-bold tracking-[0.12em] text-[#4A5D50] uppercase">
+                  {item.nameEn}
+                </span>
+              </div>
+              <p className="font-arabic text-sm text-[#4A5D50] leading-relaxed">
+                {item.descAr}
+              </p>
+            </div>
+
+            <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 lg:justify-end">
+              <div
+                className="inline-flex border border-[#264635] bg-[#EDE5D0] p-0.5 self-start sm:self-auto"
+                role="group"
+                aria-label={`حجم ${item.nameAr}`}
+              >
+                {["single", "double"].map((mode) => {
+                  const variantObj = item.variants[mode];
+                  const active = size === mode;
+                  return (
+                    <button
+                      key={mode}
+                      type="button"
+                      onClick={() => setSize(mode)}
+                      className={`px-3.5 py-2 text-xs font-display font-bold transition-colors flex items-center gap-1.5 cursor-pointer ${
+                        active
+                          ? "bg-[#D46A1E] text-[#F6F1E3]"
+                          : "text-[#15221A] hover:bg-[#F6F1E3]"
+                      }`}
+                    >
+                      <span>{variantObj.labelAr}</span>
+                      <span className="font-latin text-[10px] tracking-wider opacity-90">
+                        {variantObj.labelEn}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {item.allowsBaconAddon && (
+                <label className="inline-flex items-center gap-2 px-3 py-2 border border-[#264635]/35 bg-[#EDE5D0]/70 text-xs sm:text-sm font-arabic text-[#15221A] cursor-pointer select-none hover:border-[#264635]">
+                  <input
+                    type="checkbox"
+                    checked={withBacon}
+                    onChange={(e) => setWithBacon(e.target.checked)}
+                    className="accent-[#D46A1E] w-4 h-4 cursor-pointer"
+                  />
+                  <span>+ بيكن 5 ريال</span>
+                </label>
+              )}
+
+              <div className="flex items-center justify-between sm:justify-end gap-3 pt-2 sm:pt-0 border-t sm:border-t-0 border-[#264635]/15">
+                <div className="text-left sm:text-right">
+                  <div className="font-display font-bold text-lg text-[#15221A] leading-none">
+                    {totalPrice} ريال
+                  </div>
+                  <div className="mt-1 inline-flex items-center gap-1 px-2 py-0.5 bg-[#E2A03F]/25 border border-[#E2A03F] text-[#15221A] font-latin text-[11px] font-bold">
+                    <span>{totalCalories}</span>
+                    <span>CAL</span>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={handleAdd}
+                  className={`px-4 py-2.5 font-display font-bold text-sm transition-colors flex items-center gap-1.5 cursor-pointer ${
+                    justAdded
+                      ? "bg-[#264635] text-[#F6F1E3]"
+                      : "bg-[#D46A1E] hover:bg-[#b85814] text-[#F6F1E3]"
+                  }`}
+                >
+                  <Icon
+                    name={justAdded ? "check" : "plus"}
+                    className="w-4 h-4"
+                  />
+                  <span>{justAdded ? "أُضيف" : "أضف للحقيبة"}</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+      );
+    }
+
+    function SideItemCard({ item, index, onAddToBag }) {
+      const [added, setAdded] = useState(false);
+      const reveal = useBidirectionalReveal(index * 60);
+
+      const handleAdd = () => {
+        onAddToBag({
+          key: item.id,
+          nameAr: item.nameAr,
+          nameEn: item.nameEn,
+          unitPrice: item.price,
+          calories: item.calories,
+        });
+        setAdded(true);
+        window.setTimeout(() => setAdded(false), 850);
+      };
+
+      return (
+        <div
+          ref={reveal.ref}
+          style={reveal.style}
+          className={`${reveal.className} bg-[#F6F1E3] border border-[#264635]/25 p-5 flex flex-col justify-between gap-4 hover:border-[#264635] transition-colors`}
+        >
+          <div className="space-y-1">
+            <div className="flex items-start justify-between gap-2">
+              <h4 className="font-display font-bold text-lg text-[#15221A]">
+                {item.nameAr}
+              </h4>
+              <span className="px-2 py-0.5 bg-[#E2A03F]/25 border border-[#E2A03F] text-[#15221A] font-latin text-[11px] font-bold shrink-0">
+                {item.calories} CAL
+              </span>
+            </div>
+            <p className="font-latin text-xs font-medium tracking-wider text-[#4A5D50] uppercase">
+              {item.nameEn}
+            </p>
+          </div>
+
+          <div className="flex items-center justify-between pt-3 border-t border-[#264635]/15">
+            <span className="font-display font-bold text-base text-[#15221A]">
+              {item.price} ريال
+            </span>
+            <button
+              type="button"
+              onClick={handleAdd}
+              className={`px-3.5 py-2 text-xs font-display font-bold transition-colors flex items-center gap-1 cursor-pointer ${
+                added
+                  ? "bg-[#264635] text-[#F6F1E3]"
+                  : "bg-[#D46A1E] hover:bg-[#b85814] text-[#F6F1E3]"
+              }`}
+            >
+              <Icon name={added ? "check" : "plus"} className="w-3.5 h-3.5" />
+              <span>{added ? "تمت الإضافة" : "إضافة"}</span>
+            </button>
+          </div>
+        </div>
+      );
+    }
+
+    function DrinkOrSauceCard({ item, index, onAddToBag }) {
+      const [selectedSauce, setSelectedSauce] = useState(SAUCE_FLAVORS[0]);
+      const [added, setAdded] = useState(false);
+      const reveal = useBidirectionalReveal(index * 60);
+
+      const handleAdd = () => {
+        if (item.isSauce) {
+          onAddToBag({
+            key: `sauce-${selectedSauce}`,
+            nameAr: `صوصات (${selectedSauce})`,
+            nameEn: `Sauces · ${selectedSauce}`,
+            unitPrice: item.price,
+            calories: null,
+          });
+        } else {
+          onAddToBag({
+            key: item.id,
+            nameAr: item.nameAr,
+            nameEn: item.nameEn,
+            unitPrice: item.price,
+            calories: null,
+          });
+        }
+        setAdded(true);
+        window.setTimeout(() => setAdded(false), 850);
+      };
+
+      return (
+        <div
+          ref={reveal.ref}
+          style={reveal.style}
+          className={`${reveal.className} bg-[#F6F1E3] border border-[#264635]/25 p-5 flex flex-col justify-between gap-4 hover:border-[#264635] transition-colors`}
+        >
+          <div className="space-y-2.5">
+            <div className="flex items-baseline justify-between gap-2">
+              <h4 className="font-display font-bold text-lg text-[#15221A]">
+                {item.nameAr}
+              </h4>
+              <span className="font-latin text-xs font-medium tracking-wider text-[#4A5D50] uppercase">
+                {item.nameEn}
+              </span>
+            </div>
+
+            {item.isSauce && (
+              <div className="pt-1">
+                <p className="text-xs font-arabic text-[#4A5D50] mb-2">
+                  اختر النكهة:
+                </p>
+                <div className="flex flex-wrap gap-1.5">
+                  {SAUCE_FLAVORS.map((flavor) => {
+                    const active = selectedSauce === flavor;
+                    return (
+                      <button
+                        key={flavor}
+                        type="button"
+                        onClick={() => setSelectedSauce(flavor)}
+                        className={`px-2.5 py-1 text-xs font-arabic border transition-colors cursor-pointer ${
+                          active
+                            ? "bg-[#264635] text-[#F6F1E3] border-[#264635] font-medium"
+                            : "bg-[#EDE5D0] text-[#15221A] border-[#264635]/30 hover:border-[#264635]"
+                        }`}
+                      >
+                        {flavor}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+          </div>
+
+          <div className="flex items-center justify-between pt-3 border-t border-[#264635]/15">
+            <span className="font-display font-bold text-base text-[#15221A]">
+              {item.price} ريال
+            </span>
+            <button
+              type="button"
+              onClick={handleAdd}
+              className={`px-3.5 py-2 text-xs font-display font-bold transition-colors flex items-center gap-1 cursor-pointer ${
+                added
+                  ? "bg-[#264635] text-[#F6F1E3]"
+                  : "bg-[#D46A1E] hover:bg-[#b85814] text-[#F6F1E3]"
+              }`}
+            >
+              <Icon name={added ? "check" : "plus"} className="w-3.5 h-3.5" />
+              <span>{added ? "تمت الإضافة" : "إضافة"}</span>
+            </button>
+          </div>
+        </div>
+      );
+    }
+
+    /**
+     * Flat edge-to-edge cream graph-paper editorial band for wood-fire craft
+     * separated by 1px solid #264635 top and bottom hairlines.
+     */
+    function WoodFireCraftBand() {
+      const headingReveal = useBidirectionalReveal(0);
+      const specsReveal = useBidirectionalReveal(90);
+
+      const specs = [
+        { label: "التحضير", value: "طازج على الحطب" },
+        { label: "الخدمة", value: "٢٤ ساعة يومياً" },
+        { label: "الفروع", value: "العزيزية وباقدو — المدينة" },
+      ];
+
+      return (
+        <section
+          id="woodfire-craft"
+          className="cream-graph-surface border-y border-[#264635] py-12 sm:py-16"
+        >
+          <div className="max-w-6xl mx-auto px-4 sm:px-6">
+            <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8 lg:gap-10">
+              <div
+                ref={headingReveal.ref}
+                style={headingReveal.style}
+                className={`${headingReveal.className} lg:max-w-md`}
+              >
+                <h2 className="font-display font-bold text-3xl sm:text-5xl text-[#264635] leading-[1.18] tracking-tight">
+                  شوي حيّ على الحطب الطبيعي.
+                </h2>
+              </div>
+
+              <div
+                ref={specsReveal.ref}
+                style={specsReveal.style}
+                className={`${specsReveal.className} grid grid-cols-1 sm:grid-cols-3 border border-[#264635]/30 bg-[#F6F1E3]/80 lg:min-w-[540px]`}
+              >
+                {specs.map((spec, idx) => (
+                  <div
+                    key={spec.label}
+                    className={`p-4 sm:p-5 ${
+                      idx < specs.length - 1
+                        ? "border-b sm:border-b-0 sm:border-l border-[#264635]/30"
+                        : ""
+                    }`}
+                  >
+                    <div className="font-arabic text-xs text-[#4A5D50] mb-1">
+                      {spec.label}
+                    </div>
+                    <div className="font-display font-bold text-sm sm:text-base text-[#15221A]">
+                      {spec.value}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    function OrderBagDrawer({ isOpen, onClose, bagItems, onUpdateQty, onClearBag }) {
+      const totalCount = bagItems.reduce((sum, item) => sum + item.qty, 0);
+      const totalPrice = bagItems.reduce(
+        (sum, item) => sum + item.unitPrice * item.qty,
+        0
+      );
+      const totalCalories = bagItems.reduce(
+        (sum, item) => sum + (item.calories ? item.calories * item.qty : 0),
+        0
+      );
+
+      if (!isOpen) return null;
+
+      const buildWhatsAppUrl = () => {
+        const lines = [
+          "مرحباً جُمير — برجر على الحطب (JUMAIR)، أود طلب:",
+          ...bagItems.map(
+            (item) =>
+              `• ${item.nameAr} × ${item.qty} (${item.unitPrice * item.qty} ريال)`
+          ),
+          `الإجمالي: ${totalPrice} ريال`,
+          ...(totalCalories > 0
+            ? [`السعرات التقديرية: ${totalCalories} cal`]
+            : []),
+        ];
+        return `https://wa.me/966548030082?text=${encodeURIComponent(
+          lines.join("\n")
+        )}`;
+      };
+
+      return (
+        <div
+          className="fixed inset-0 z-50 flex justify-end bg-[#15221A]/55 backdrop-blur-[1px]"
+          role="dialog"
+          aria-modal="true"
+          aria-label="حقيبة الطلب"
+        >
+          <div className="w-full max-w-md bg-[#F6F1E3] text-[#15221A] h-full flex flex-col border-r-2 border-[#264635] shadow-2xl">
+            <div className="bg-[#264635] text-[#F6F1E3] px-5 py-4 flex items-center justify-between">
+              <div className="flex items-center gap-2.5">
+                <Icon name="bag" className="w-5 h-5 text-[#E2A03F]" />
+                <div>
+                  <h3 className="font-display font-bold text-base">
+                    حقيبة الطلب
+                  </h3>
+                  <p className="font-latin text-[11px] tracking-wider text-[#F6F1E3]/80 uppercase">
+                    ORDER BAG · {totalCount} ITEMS
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={onClose}
+                className="p-1.5 hover:bg-[#1B3326] text-[#F6F1E3] transition-colors cursor-pointer"
+                aria-label="إغلاق الحقيبة"
+              >
+                <Icon name="x" className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="h-2.5 w-full jumair-checkerboard-mini border-b border-[#264635]/30" />
+
+            <div className="flex-1 overflow-y-auto p-5 space-y-3 graph-paper-surface">
+              {bagItems.length === 0 ? (
+                <div className="bg-[#F6F1E3] border border-[#264635]/25 p-8 text-center space-y-2">
+                  <p className="font-display font-bold text-base text-[#264635]">
+                    حقيبة الطلب فارغة حالياً
+                  </p>
+                  <p className="font-arabic text-sm text-[#4A5D50]">
+                    اختر البرجر المشوي على الحطب، البطاطس، أو المشروبات والصوصات لبدء طلبك.
+                  </p>
+                </div>
+              ) : (
+                bagItems.map((item) => (
+                  <div
+                    key={item.key}
+                    className="bg-[#F6F1E3] border border-[#264635]/25 p-4 flex items-center justify-between gap-3"
+                  >
+                    <div className="space-y-1">
+                      <div className="font-display font-bold text-sm sm:text-base text-[#15221A]">
+                        {item.nameAr}
+                      </div>
+                      <div className="flex items-center gap-2 text-xs text-[#4A5D50]">
+                        <span className="font-display font-bold text-[#264635]">
+                          {item.unitPrice * item.qty} ريال
+                        </span>
+                        {item.calories ? (
+                          <span className="px-1.5 py-0.5 bg-[#E2A03F]/25 border border-[#E2A03F] font-latin text-[10px] font-bold text-[#15221A]">
+                            {item.calories * item.qty} CAL
+                          </span>
+                        ) : null}
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => onUpdateQty(item.key, item.qty - 1)}
+                        className="w-7 h-7 flex items-center justify-center border border-[#264635] bg-[#EDE5D0] hover:bg-[#264635] hover:text-[#F6F1E3] transition-colors cursor-pointer"
+                        aria-label="تقليل الكمية"
+                      >
+                        <Icon name="minus" className="w-3.5 h-3.5" />
+                      </button>
+                      <span className="w-6 text-center font-latin font-bold text-sm">
+                        {item.qty}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => onUpdateQty(item.key, item.qty + 1)}
+                        className="w-7 h-7 flex items-center justify-center border border-[#264635] bg-[#EDE5D0] hover:bg-[#264635] hover:text-[#F6F1E3] transition-colors cursor-pointer"
+                        aria-label="زيادة الكمية"
+                      >
+                        <Icon name="plus" className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
+
+            <div className="bg-[#F6F1E3] border-t-2 border-[#264635] p-5 space-y-4">
+              <div className="space-y-1.5 text-sm">
+                <div className="flex items-center justify-between font-display font-bold text-base text-[#15221A]">
+                  <span>الإجمالي</span>
+                  <span>{totalPrice} ريال</span>
+                </div>
+                {totalCalories > 0 && (
+                  <div className="flex items-center justify-between text-xs text-[#4A5D50]">
+                    <span>إجمالي السعرات الحرارية</span>
+                    <span className="font-latin font-bold text-[#15221A]">
+                      {totalCalories} CAL
+                    </span>
+                  </div>
+                )}
+              </div>
+
+              {bagItems.length > 0 && (
+                <div className="flex flex-col gap-2">
+                  <a
+                    href={buildWhatsAppUrl()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full py-3 px-4 bg-[#D46A1E] hover:bg-[#b85814] text-[#F6F1E3] font-display font-bold text-sm text-center flex items-center justify-center gap-2 transition-colors"
+                  >
+                    <Icon name="message" className="w-4 h-4" />
+                    <span>إرسال الطلب عبر واتساب (0548030082)</span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={onClearBag}
+                    className="w-full py-2 px-3 border border-[#264635]/40 text-xs font-arabic text-[#4A5D50] hover:text-[#15221A] hover:border-[#264635] flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                  >
+                    <Icon name="trash" className="w-3.5 h-3.5" />
+                    <span>تفريغ الحقيبة</span>
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    function DeliveryCard({ platform, index }) {
+      const cardReveal = useBidirectionalReveal(index * 60);
+      return (
+        <a
+          ref={cardReveal.ref}
+          style={cardReveal.style}
+          href={platform.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`${cardReveal.className} group bg-[#1B3326] hover:bg-[#15221A] border border-[#F6F1E3]/20 hover:border-[#E2A03F] p-6 flex flex-col justify-between gap-5 transition-colors`}
+        >
+          <div className="space-y-1">
+            <div className="font-display font-bold text-xl text-[#F6F1E3] group-hover:text-[#E2A03F] transition-colors">
+              {platform.nameAr}
+            </div>
+            <div className="font-latin text-xs font-bold tracking-[0.14em] text-[#F6F1E3]/70 uppercase">
+              {platform.nameEn}
+            </div>
+          </div>
+          <div className="text-xs sm:text-sm font-arabic text-[#E2A03F]">
+            {platform.subtitle}
+          </div>
+        </a>
+      );
+    }
+
+    function BranchCard({ branch, index }) {
+      const branchReveal = useBidirectionalReveal(index * 70);
+      return (
+        <div
+          ref={branchReveal.ref}
+          style={branchReveal.style}
+          className={`${branchReveal.className} bg-[#F6F1E3] border border-[#264635] p-6 flex flex-col justify-between gap-5`}
+        >
+          <div className="space-y-2">
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-latin text-xs font-bold tracking-[0.14em] text-[#4A5D50] uppercase">
+                {branch.nameEn}
+              </span>
+              <span className="text-xs font-arabic text-[#264635] font-medium">
+                {branch.cityAr}
+              </span>
+            </div>
+            <h3 className="font-display font-bold text-2xl text-[#15221A]">
+              {branch.nameAr}
+            </h3>
+            <p className="font-arabic text-sm text-[#4A5D50]">
+              {branch.hoursAr}
+            </p>
+          </div>
+
+          <a
+            href={branch.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 px-4 py-3 bg-[#264635] hover:bg-[#1B3326] text-[#F6F1E3] font-display font-bold text-sm transition-colors"
+          >
+            <Icon name="pin" className="w-4 h-4 text-[#E2A03F]" />
+            <span>فتح الموقع على خرائط قوقل</span>
+            <Icon name="external" className="w-4 h-4" />
+          </a>
+        </div>
+      );
+    }
+
+    function App() {
+      const { scrollY, progress } = useScrollMetrics();
+      const [bagItems, setBagItems] = useState([]);
+      const [isBagOpen, setIsBagOpen] = useState(false);
+
+      const heroReveal = useBidirectionalReveal(0);
+      const heroMetaReveal = useBidirectionalReveal(120);
+      const menuHeaderReveal = useBidirectionalReveal(0);
+      const deliveryHeaderReveal = useBidirectionalReveal(0);
+      const branchesHeaderReveal = useBidirectionalReveal(0);
+
+      const handleAddToBag = (newEntry) => {
+        setBagItems((prev) => {
+          const existingIndex = prev.findIndex((i) => i.key === newEntry.key);
+          if (existingIndex > -1) {
+            const updated = [...prev];
+            updated[existingIndex] = {
+              ...updated[existingIndex],
+              qty: updated[existingIndex].qty + 1,
+            };
+            return updated;
+          }
+          return [...prev, { ...newEntry, qty: 1 }];
+        });
+      };
+
+      const handleUpdateQty = (key, nextQty) => {
+        if (nextQty <= 0) {
+          setBagItems((prev) => prev.filter((item) => item.key !== key));
+        } else {
+          setBagItems((prev) =>
+            prev.map((item) =>
+              item.key === key ? { ...item, qty: nextQty } : item
+            )
+          );
+        }
+      };
+
+      const handleClearBag = () => {
+        setBagItems([]);
+      };
+
+      const totalBagCount = bagItems.reduce((acc, item) => acc + item.qty, 0);
+      const totalBagPrice = bagItems.reduce(
+        (acc, item) => acc + item.unitPrice * item.qty,
+        0
+      );
+
+      return (
+        <div className="min-h-screen bg-[#F6F1E3] text-[#15221A] font-arabic selection:bg-[#D46A1E] selection:text-[#F6F1E3]">
+          {/* Top 3px Ember Scroll Progress Bar */}
+          <div
+            className="fixed top-0 left-0 right-0 h-[3px] bg-[#D46A1E] z-50 pointer-events-none"
+            style={{ width: `${progress}%` }}
+            aria-hidden="true"
+          />
+
+          {/* Sticky Architectural Emerald Header */}
+          <header className="sticky top-0 z-40 bg-[#264635] text-[#F6F1E3] shadow-md">
+            <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-[70px] flex items-center justify-between gap-3">
+              <div className="flex items-center gap-3 sm:gap-4 min-w-0">
+                <a
+                  href="#top"
+                  className="font-display font-bold text-base sm:text-xl tracking-tight text-[#F6F1E3] whitespace-nowrap"
+                >
+                  جُمير | برجر على الحطب
+                </a>
+                <span className="hidden md:inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1B3326] border border-[#E2A03F]/50 text-xs font-arabic text-[#F6F1E3] whitespace-nowrap">
+                  <span className="w-2 h-2 rounded-full bg-[#E2A03F] status-pulse" />
+                  <span>مفتوح الآن • ٢٤ ساعة</span>
+                </span>
+              </div>
+
+              <nav
+                aria-label="التنقل الرئيسي"
+                className="hidden lg:flex items-center gap-6 text-sm font-arabic text-[#F6F1E3]/90"
+              >
+                <a
+                  href="#menu"
+                  className="hover:text-[#E2A03F] transition-colors"
+                >
+                  المنيو التفاعلي
+                </a>
+                <a
+                  href="#woodfire-craft"
+                  className="hover:text-[#E2A03F] transition-colors"
+                >
+                  تجربة الحطب
+                </a>
+                <a
+                  href="#delivery"
+                  className="hover:text-[#E2A03F] transition-colors"
+                >
+                  تطبيقات التوصيل
+                </a>
+                <a
+                  href="#branches"
+                  className="hover:text-[#E2A03F] transition-colors"
+                >
+                  فروعنا
+                </a>
+              </nav>
+
+              <button
+                type="button"
+                onClick={() => setIsBagOpen(true)}
+                className="bg-[#D46A1E] hover:bg-[#b85814] text-[#F6F1E3] px-3.5 sm:px-4 py-2 font-display font-bold text-xs sm:text-sm flex items-center gap-2 transition-colors shrink-0 cursor-pointer"
+              >
+                <Icon name="bag" className="w-4 h-4" />
+                <span>حقيبة الطلب</span>
+                <span className="px-1.5 py-0.5 bg-[#15221A]/35 font-latin text-xs">
+                  {totalBagCount}
+                </span>
+                {totalBagPrice > 0 && (
+                  <span className="hidden sm:inline font-display text-xs border-r border-[#F6F1E3]/30 pr-2">
+                    {totalBagPrice} ريال
+                  </span>
+                )}
+              </button>
+            </div>
+
+            {/* Mini Checkerboard Bottom Edge */}
+            <div
+              className="w-full h-2.5 jumair-checkerboard-mini"
+              style={{
+                backgroundPosition: `${Math.round(
+                  scrollY * 0.12
+                )}px 0px, ${Math.round(scrollY * 0.12)}px 6px, ${
+                  Math.round(scrollY * 0.12) + 6
+                }px -6px, ${Math.round(scrollY * 0.12) - 6}px 0px`,
+              }}
+              aria-hidden="true"
+            />
+          </header>
+
+          {/* Hero Section */}
+          <section
+            id="top"
+            className="graph-paper-surface pt-10 sm:pt-14 pb-12 sm:pb-16 border-b border-[#264635]/20"
+          >
+            <div className="max-w-5xl mx-auto px-4 sm:px-6 text-center">
+              <div className="flex justify-center mb-6">
+                <EllipticalOrbitBadge
+                  labelAr="أوقات العمل"
+                  labelEn="WORKING HOURS"
+                />
+              </div>
+
+              <div
+                ref={heroReveal.ref}
+                style={heroReveal.style}
+                className={`${heroReveal.className} space-y-4`}
+              >
+                <div className="flex items-baseline justify-center gap-3 sm:gap-5">
+                  <span className="font-latin font-bold text-[6.25rem] sm:text-[9.5rem] leading-none text-[#264635] tracking-tighter select-none">
+                    24
+                  </span>
+                  <div className="text-right leading-none">
+                    <div className="font-display font-bold text-3xl sm:text-5xl text-[#D46A1E]">
+                      ساعة
+                    </div>
+                    <div className="font-latin font-bold text-base sm:text-xl tracking-[0.16em] text-[#4A5D50] uppercase mt-1">
+                      HOURS
+                    </div>
+                  </div>
+                </div>
+
+                <h1 className="font-display font-bold text-xl sm:text-3xl text-[#15221A] pt-2">
+                  جُمير معاكم على مدار الساعة
+                </h1>
+                <p className="font-latin font-medium text-sm sm:text-lg tracking-wide text-[#4A5D50]">
+                  JUMAIR, all day, every day..
+                </p>
+              </div>
+
+              <div
+                ref={heroMetaReveal.ref}
+                style={heroMetaReveal.style}
+                className={`${heroMetaReveal.className} mt-10 border-t border-b border-[#264635] py-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs sm:text-sm font-display font-semibold text-[#264635]`}
+              >
+                <span>شوي حي على الحطب الطبيعي</span>
+                <span className="text-[#D46A1E]" aria-hidden="true">
+                  •
+                </span>
+                <span>المدينة المنورة (العزيزية &amp; باقدو)</span>
+                <span className="text-[#D46A1E]" aria-hidden="true">
+                  •
+                </span>
+                <span>خدمة ٢٤ ساعة</span>
+              </div>
+            </div>
+          </section>
+
+          <CheckerboardDivider scrollY={scrollY} speed={0.18} />
+
+          {/* Interactive Menu & Meal/Calorie Customizer */}
+          <section id="menu" className="graph-paper-surface py-14 sm:py-20">
+            <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-14">
+              <div
+                ref={menuHeaderReveal.ref}
+                style={menuHeaderReveal.style}
+                className={`${menuHeaderReveal.className} flex flex-col items-center text-center space-y-3`}
+              >
+                <EllipticalOrbitBadge labelAr="منيو" labelEn="MENU" />
+                <p className="font-arabic text-sm sm:text-base text-[#4A5D50] max-w-xl">
+                  اختر حجم البرجر (سنجل أو دبل)، أضف البيكن عند الرغبة، وراقب السعر والسعرات الحرارية مباشرة قبل الإضافة إلى الحقيبة.
+                </p>
+              </div>
+
+              {/* Category 1: Wood-Fired Burgers */}
+              <div className="space-y-4">
+                <div className="flex items-baseline justify-between border-b-2 border-[#264635] pb-2.5">
+                  <h3 className="font-display font-bold text-xl sm:text-2xl text-[#264635]">
+                    البرجر المشوي على الحطب
+                  </h3>
+                  <span className="font-latin text-xs font-bold tracking-[0.14em] text-[#4A5D50] uppercase">
+                    WOOD-FIRED BURGERS
+                  </span>
+                </div>
+                <div className="space-y-3.5">
+                  {BURGER_ITEMS.map((item, idx) => (
+                    <BurgerCustomizerRow
+                      key={item.id}
+                      item={item}
+                      index={idx}
+                      onAddToBag={handleAddToBag}
+                    />
+                  ))}
+                </div>
+              </div>
+
+              {/* Category 2: Sides & Appetizers */}
+              <div className="space-y-4">
+                <div className="flex items-baseline justify-between border-b-2 border-[#264635] pb-2.5">
+                  <h3 className="font-display font-bold text-xl sm:text-2xl text-[#264635]">
+                    البطاطس والمقبلات
+                  </h3>
+                  <span className="font-latin text-xs font-bold tracking-[0.14em] text-[#4A5D50] uppercase">
+                    SIDES &amp; APPETIZERS
+                  </span>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                  {SIDES_ITEMS.map((item, idx) => (
+                    <SideItemCard
+                      key={item.id}
+                      item={item}
+                      index={idx}
+                      onAddToBag={handleAddToBag}
+                    />
+                  ))}
+                </div>
+              </div>
+
+              {/* Category 3: Drinks & Sauces */}
+              <div className="space-y-4">
+                <div className="flex items-baseline justify-between border-b-2 border-[#264635] pb-2.5">
+                  <h3 className="font-display font-bold text-xl sm:text-2xl text-[#264635]">
+                    المشروبات والصوصات
+                  </h3>
+                  <span className="font-latin text-xs font-bold tracking-[0.14em] text-[#4A5D50] uppercase">
+                    DRINKS &amp; SAUCES
+                  </span>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  {DRINKS_AND_SAUCES.map((item, idx) => (
+                    <DrinkOrSauceCard
+                      key={item.id}
+                      item={item}
+                      index={idx}
+                      onAddToBag={handleAddToBag}
+                    />
+                  ))}
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Wood-Fire Craft Band */}
+          <WoodFireCraftBand />
+
+          {/* Delivery Apps Section */}
+          <section
+            id="delivery"
+            className="bg-[#264635] text-[#F6F1E3] py-14 sm:py-20"
+          >
+            <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-10">
+              <div
+                ref={deliveryHeaderReveal.ref}
+                style={deliveryHeaderReveal.style}
+                className={`${deliveryHeaderReveal.className} text-center space-y-2`}
+              >
+                <span className="inline-block font-latin text-xs font-bold tracking-[0.2em] text-[#E2A03F] uppercase">
+                  DELIVERY APPS
+                </span>
+                <h2 className="font-display font-bold text-2xl sm:text-4xl text-[#F6F1E3]">
+                  تطبيقات التوصيل
+                </h2>
+                <p className="font-arabic text-sm text-[#F6F1E3]/80">
+                  متواجدون على تطبيقات التوصيل في المدينة المنورة على مدار الساعة
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                {DELIVERY_PLATFORMS.map((platform, idx) => (
+                  <DeliveryCard key={platform.id} platform={platform} index={idx} />
+                ))}
+              </div>
+            </div>
+          </section>
+
+          <CheckerboardDivider scrollY={scrollY} speed={-0.16} />
+
+          {/* Branches Section */}
+          <section id="branches" className="graph-paper-surface py-14 sm:py-20">
+            <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-10">
+              <div
+                ref={branchesHeaderReveal.ref}
+                style={branchesHeaderReveal.style}
+                className={`${branchesHeaderReveal.className} flex flex-col items-center text-center space-y-2`}
+              >
+                <EllipticalOrbitBadge labelAr="موقعنا" labelEn="LOCATION" />
+                <h2 className="font-display font-bold text-2xl sm:text-4xl text-[#264635]">
+                  فروعنا في المدينة المنورة
+                </h2>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                {BRANCHES.map((branch, idx) => (
+                  <BranchCard key={branch.id} branch={branch} index={idx} />
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* Footer */}
+          <footer className="bg-[#264635] text-[#F6F1E3] border-t-2 border-[#15221A]">
+            <div className="max-w-5xl mx-auto px-4 sm:px-6 py-12 space-y-8">
+              <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6 pb-8 border-b border-[#F6F1E3]/15">
+                <div className="space-y-1.5">
+                  <div className="font-display font-bold text-2xl text-[#F6F1E3]">
+                    جُمير — برجر على الحطب
+                  </div>
+                  <div className="font-latin text-xs font-bold tracking-[0.16em] text-[#E2A03F] uppercase">
+                    JUMAIR — WOOD-FIRED BURGER · AL MADINAH
+                  </div>
+                  <p className="font-arabic text-sm text-[#F6F1E3]/85 pt-1">
+                    جُمير معاكم على مدار الساعة — JUMAIR, all day, every day..
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-3">
+                  <a
+                    href="https://wa.me/966548030082"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-4 py-2.5 bg-[#D46A1E] hover:bg-[#b85814] text-[#F6F1E3] font-display font-bold text-xs sm:text-sm flex items-center gap-2 transition-colors"
+                  >
+                    <Icon name="message" className="w-4 h-4" />
+                    <span>واتساب: 0548030082</span>
+                  </a>
+                  <a
+                    href="https://www.instagram.com/jamir.burger/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-4 py-2.5 bg-[#1B3326] hover:bg-[#15221A] border border-[#F6F1E3]/25 text-[#F6F1E3] font-latin text-xs font-bold tracking-wider transition-colors"
+                  >
+                    Instagram @JAMIR.burger
+                  </a>
+                  <a
+                    href="https://www.tiktok.com/@jamir.burger"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-4 py-2.5 bg-[#1B3326] hover:bg-[#15221A] border border-[#F6F1E3]/25 text-[#F6F1E3] font-latin text-xs font-bold tracking-wider transition-colors"
+                  >
+                    TikTok @JAMIR.burger
+                  </a>
+                </div>
+              </div>
+
+              <div className="flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#F6F1E3]/70 font-arabic">
+                <span>
+                  المدينة المنورة — فرع العزيزية وفرع باقدو • مفتوح ٢٤ ساعة
+                </span>
+                <span className="font-latin tracking-wider">
+                  JUMAIR WOOD-FIRED BURGER
+                </span>
+              </div>
+            </div>
+          </footer>
+
+          {/* Slide-Over Order Bag Drawer */}
+          <OrderBagDrawer
+            isOpen={isBagOpen}
+            onClose={() => setIsBagOpen(false)}
+            bagItems={bagItems}
+            onUpdateQty={handleUpdateQty}
+            onClearBag={handleClearBag}
+          />
+        </div>
+      );
+    }
+
+    const rootElement = document.getElementById("root");
+    ReactDOM.createRoot(rootElement).render(<App />);
+  </script>
+</body>
+</html>
